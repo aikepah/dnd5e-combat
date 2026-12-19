@@ -19,7 +19,7 @@ import { visionFacts, isVisionAvailable, canSee, tokenOnViewedScene } from "../v
 import { originActorOf, originItemOf, revealedInvisible, seesInvisible, swornEnemyOf } from "../engine/facts.mjs";
 import { grappledElsewhere } from "../attack/grapple.mjs";
 import { helpedAgainst } from "../attack/help.mjs";
-import { flankingAlly } from "../attack/flanking.mjs";
+import { flankingFor } from "../attack/flanking.mjs";
 import { spellCommandOf } from "../summons/pilot.mjs";
 import { declaredAttackModifiers } from "../engine/triggers.mjs";
 import { isDeadActor } from "../health/death.mjs";
@@ -311,6 +311,8 @@ export function heavyTooWeak(actor, activity) {
 export function attackContext(origin, target, activity, attackMode, factors, { posA }={}) {
   const ranged = isRangedAttack(activity, attackMode);
   const feats = rangedFeatsOf(origin?.actor, activity, attackMode);   // §131
+  // §369 : prise en tenaille (règle optionnelle, réglage `flanking`, désactivée par défaut) — l'Avantage, ou +2 au jet (mode « bonus »).
+  const { flankedWith, flankingBonus } = flankingFor(origin, target, { ranged, factors, posA });
   return {
     attacker: statusesOf(origin, target),
     target: statusesOf(target, origin),
@@ -327,8 +329,10 @@ export function attackContext(origin, target, activity, attackMode, factors, { p
     grappledElsewhere: grappledElsewhere(origin, target),
     // Soutien (2024) : un allié de l'attaquant a distrait la cible (adapter/attack/help.mjs).
     helped: helpedAgainst(origin, target),
-    // §369 : prise en tenaille (règle optionnelle, réglage `flanking`, désactivée par défaut) — le nom de l'allié de l'autre côté.
-    flankedWith: flankingAlly(origin, target, { ranged, factors, posA }),
+    // §369 : le nom de l'allié de l'autre côté (mode « advantage »)…
+    flankedWith,
+    // … ou le bonus fixe au jet d'attaque (mode « bonus ») : {ally, bonus}. Hors attackModifiers : ajouté au jet par le runtime.
+    flankingBonus,
     // Ce que le contenu déclare (§16, B6) : Lueurs féeriques, Tactique de meute, Protection contre le mal et le bien.
     declared: declaredAttackModifiers(origin, target, activity, attackMode),
     // §20 : Insaisissable — aucun Avantage contre la cible.

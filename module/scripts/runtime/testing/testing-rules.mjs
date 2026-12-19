@@ -197,10 +197,12 @@ export function attackReasons({ attackerId, targetId, itemId, attackMode=null })
   const activity = origin.actor?.items.get(itemId)?.system.activities.find(a => a.type === "attack");
   if ( !activity ) throw new Error("no attack on this item");
   const factors = readUnitFactors();
-  const { advantage, disadvantage } = attackModifiers(attackContext(origin, target, activity, attackMode, factors));
+  const context = attackContext(origin, target, activity, attackMode, factors);
+  const { advantage, disadvantage } = attackModifiers(context);
   const adjacentHostiles = origin.parent.tokens.filter(t => (t !== origin) && t.actor && !t.hidden
     && areEnemies(origin, t) && areAdjacent(origin, t, factors)).map(t => t.name);
-  return { advantage: advantage.map(r => `${r.who}.${r.key}`), disadvantage: disadvantage.map(r => `${r.who}.${r.key}`), adjacentHostiles };
+  return { advantage: advantage.map(r => `${r.who}.${r.key}`), disadvantage: disadvantage.map(r => `${r.who}.${r.key}`), adjacentHostiles,
+    flankingBonus: context.flankingBonus?.bonus ?? 0 };
 }
 
 /**

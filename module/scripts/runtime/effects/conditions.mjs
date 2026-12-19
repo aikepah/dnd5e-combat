@@ -89,6 +89,14 @@ function onPreRollAttack(config, dialogConfig, messageConfig) {
   if ( !agreed || reasons.advantage.length || reasons.disadvantage.length ) {
     foundry.utils.setProperty(messageConfig, `data.flags.${MODULE_ID}.modifiers`, reasons);
   }
+  // §369 : prise en tenaille, mode « bonus » — +2 au jet d'attaque au lieu de l'Avantage (première cible, comme les déclarations).
+  const flanking = contexts[0]?.flankingBonus;
+  if ( flanking ) {
+    roll.parts ??= [];
+    roll.parts.push(`${flanking.bonus}[${loc("Reglages.Groupe.flanking").replace(/[[\]]/g, "")}]`);
+    log(`attack: +${flanking.bonus} (flanking with ${flanking.ally})`);
+    foundry.utils.setProperty(messageConfig, `data.flags.${MODULE_ID}.flanking`, flanking);
+  }
   // §16.46 : ce que les déclarations ajoutent au jet (Voile défensif : « -1d4 »), pour la première cible.
   const bonuses = declaredAttackBonuses(origin, targets[0], activity, attackMode);
   if ( bonuses.length ) {

@@ -108,6 +108,8 @@ export function hitChanceOf(attacker, target, activity, { attackMode=null, posA,
   const factors = readUnitFactors();
   const context = attackContext(attacker, target, activity, choices.attackMode, factors, { posA });
   const ours = attackModifiers(context);
+  // §369 : prise en tenaille, mode « bonus » — +2 au jet d'attaque.
+  if ( context.flankingBonus ) bonus.flat += context.flankingBonus.bonus;
   const advantage = !!system.advantage || !!keys.advantage || (ours.advantage.length > 0);
   const disadvantage = !!system.disadvantage || !!keys.disadvantage || (ours.disadvantage.length > 0);
   const mode = netMode({ advantage: advantage ? [1] : [], disadvantage: disadvantage ? [1] : [] });
