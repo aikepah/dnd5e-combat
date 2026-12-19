@@ -2530,6 +2530,7 @@
   "DND5ECOMBAT.Reglage.flanking.Aide": "2014 版《城主指南》的可选规则。生物和一名盟友若分别邻接同一敌人的两侧，两者对其近战攻击具有优势。以两者中心连线穿过目标的对边或对角为准，大型及更大目标只需穿过其占据的一格。协助夹击的盟友必须看见目标，且未死亡、未失能、未躲藏。攻击者也必须看见目标。每次攻击时重新判定，无需在指示物上添加效果。仅支持方格地图。",
   "DND5ECOMBAT.Reglage.flanking.off": "关闭",
   "DND5ECOMBAT.Reglage.flanking.advantage": "优势",
+  "DND5ECOMBAT.Reglage.flanking.bonus": "攻击检定 +2",
   "DND5ECOMBAT.Reglage.flankingSide.Nom": "夹击：谁可受益",
   "DND5ECOMBAT.Reglage.flankingSide.Aide": "可选择玩家角色与 NPC、仅玩家角色，或仅 NPC。关闭夹击时此项无效。",
   "DND5ECOMBAT.Reglage.flankingSide.all": "玩家角色与 NPC",

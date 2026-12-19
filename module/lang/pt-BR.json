@@ -2709,6 +2709,7 @@
   "DND5ECOMBAT.Reglage.flanking.Aide": "Regra opcional do Livro do Mestre de 2014 (ausente nas regras de 2024). Uma criatura e um aliado adjacentes a um inimigo, em lados opostos dele (a linha entre seus centros atravessa lados ou cantos opostos do espaço dele; para uma criatura Grande ou maior, basta uma de suas casas), têm Vantagem em ataques corpo a corpo contra esse inimigo. O aliado deve ver o alvo e não estar morto, Incapacitado ou escondido; o atacante também deve vê-lo. Verificado a cada ataque, sem adicionar nada aos tokens. Apenas grades quadradas: não há flanqueamento em cenas sem grade ou com grade hexagonal.",
   "DND5ECOMBAT.Reglage.flanking.off": "Desativado",
   "DND5ECOMBAT.Reglage.flanking.advantage": "Vantagem",
+  "DND5ECOMBAT.Reglage.flanking.bonus": "+2 na jogada de ataque",
   "DND5ECOMBAT.Reglage.flankingSide.Nom": "Flanqueamento: quem se beneficia",
   "DND5ECOMBAT.Reglage.flankingSide.Aide": "Personagens de jogadores e NPCs, somente personagens de jogadores ou somente NPCs. Sem efeito enquanto o flanqueamento estiver desativado.",
   "DND5ECOMBAT.Reglage.flankingSide.all": "Personagens e NPCs",

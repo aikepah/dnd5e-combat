@@ -51,7 +51,7 @@ avec l'interrupteur « Règles maison ».
 | `criticalTable` | Table de critiques | world | String | `""` |  | règle maison | `runtime/attack/criticals.mjs` |
 | `critMargin` | Critique en dépassant la CA | world | Number | `0` |  | règle maison | `runtime/attack/criticals.mjs` |
 | `endUnaffected` | Fin de concentration quand personne n'est affecté | world | Boolean | `true` |  | avancé | `runtime/effects/endings.mjs` |
-| `flanking` | Prise en tenaille (règle maison) | world | String | `"off"` | off, advantage | règle maison | `runtime/attack/flanking.mjs` |
+| `flanking` | Prise en tenaille (règle maison) | world | String | `"off"` | off, advantage, bonus | règle maison | `runtime/attack/flanking.mjs` |
 | `flankingConga` | Prise en tenaille : pas de tenaille en chaîne | world | Boolean | `false` |  | règle maison | `runtime/attack/flanking.mjs` |
 | `flankingSide` | Prise en tenaille : qui en profite | world | String | `"all"` | all, pc, npc | règle maison | `runtime/attack/flanking.mjs` |
 | `fumbleMode` | Échecs critiques (1 naturel) | world | String | `"off"` | off, choice, table | règle maison | `runtime/attack/criticals.mjs` |

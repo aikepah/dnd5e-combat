@@ -11,8 +11,13 @@
 
 const EPS = 1e-6;
 
-/** Les modes du réglage `flanking`. */
-export const FLANKING_MODES = Object.freeze(["off", "advantage"]);
+/**
+ * Les modes du réglage `flanking`. « bonus » : variante maison répandue — au lieu de l'Avantage, un bonus fixe au jet d'attaque
+ * (FLANKING_BONUS, +2), qui se cumule avec l'Avantage venu d'ailleurs.
+ */
+export const FLANKING_MODES = Object.freeze(["off", "advantage", "bonus"]);
+/** Le bonus au jet d'attaque du mode « bonus ». */
+export const FLANKING_BONUS = 2;
 /** Qui en profite (réglage `flankingSide`) : tout le monde, les PJ seulement, les PNJ seulement. */
 export const FLANKING_SIDES = Object.freeze(["all", "pc", "npc"]);
 
@@ -69,11 +74,23 @@ export function flanks(target, a, b) {
 }
 
 /**
+ * Ce que la tenaille donne, selon le mode : l'Avantage, ou un bonus fixe au jet d'attaque.
+ * @param {string|null} ally  L'allié de l'autre côté (null : pas de tenaille).
+ * @param {string} mode       Le réglage `flanking`.
+ * @returns {{flankedWith: string|null, flankingBonus: {ally: string, bonus: number}|null}}
+ */
+export function flankingOutcome(ally, mode) {
+  if ( !ally ) return { flankedWith: null, flankingBonus: null };
+  if ( mode === "bonus" ) return { flankedWith: null, flankingBonus: { ally: String(ally), bonus: FLANKING_BONUS } };
+  return { flankedWith: String(ally), flankingBonus: null };
+}
+
+/**
  * Le réglage laisse-t-il cet attaquant profiter de la tenaille ?
  * @param {{mode: string, side: string, attackerIsPc: boolean}} options
  */
 export function flankingApplies({ mode, side="all", attackerIsPc }) {
-  if ( mode !== "advantage" ) return false;
+  if ( (mode !== "advantage") && (mode !== "bonus") ) return false;
   if ( side === "pc" ) return !!attackerIsPc;
   if ( side === "npc" ) return !attackerIsPc;
   return true;

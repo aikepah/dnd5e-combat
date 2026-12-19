@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { flanks, crossesOpposite, touchesBox, cellCenters, flankingApplies } from "../module/scripts/core/attack/flanking.mjs";
+import { flanks, crossesOpposite, touchesBox, cellCenters, flankingApplies, flankingOutcome, FLANKING_BONUS, FLANKING_MODES } from "../module/scripts/core/attack/flanking.mjs";
 import { attackModifiers, netMode } from "../module/scripts/core/effects/conditions.mjs";
 
 // Espaces en cases : la cible Moyenne occupe la case (5, 5).
@@ -76,5 +76,24 @@ describe("prise en tenaille : Avantage", () => {
   });
   it("ne se cumule pas avec un autre Avantage (un seul d20 de plus)", () => {
     expect(netMode(attack({ flankedWith: "Bramo", helped: true }))).toBe(1);
+  });
+});
+
+describe("prise en tenaille : mode « bonus » (+2 au lieu de l'Avantage)", () => {
+  it("le mode existe et s'applique comme l'Avantage, selon qui en profite", () => {
+    expect(FLANKING_MODES).toContain("bonus");
+    expect(flankingApplies({ mode: "bonus", side: "all", attackerIsPc: true })).toBe(true);
+    expect(flankingApplies({ mode: "bonus", side: "pc", attackerIsPc: false })).toBe(false);
+    expect(flankingApplies({ mode: "bonus", side: "npc", attackerIsPc: false })).toBe(true);
+  });
+  it("« bonus » : +2 au jet, pas d'Avantage", () => {
+    expect(FLANKING_BONUS).toBe(2);
+    expect(flankingOutcome("Bramo", "bonus")).toEqual({ flankedWith: null, flankingBonus: { ally: "Bramo", bonus: 2 } });
+    const { flankedWith } = flankingOutcome("Bramo", "bonus");
+    expect(attackModifiers({ attacker: [], target: [], adjacent: true, ranged: false, flankedWith }).advantage).toEqual([]);
+  });
+  it("« advantage » : l'Avantage, pas de bonus ; pas d'allié : rien", () => {
+    expect(flankingOutcome("Bramo", "advantage")).toEqual({ flankedWith: "Bramo", flankingBonus: null });
+    expect(flankingOutcome(null, "bonus")).toEqual({ flankedWith: null, flankingBonus: null });
   });
 });

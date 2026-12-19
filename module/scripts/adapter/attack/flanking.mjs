@@ -1,6 +1,6 @@
 /**
  * §369 (issue GitHub #27) : la prise en tenaille sur la scène — trois réglages de monde, la tenaille désactivée par défaut.
- *  - `flanking` : « off » (défaut) ou « advantage » ;
+ *  - `flanking` : « off » (défaut), « advantage » ou « bonus » (+2 au jet d'attaque au lieu de l'Avantage) ;
  *  - `flankingSide` : qui en profite — « all » (PJ et PNJ, défaut), « pc » (PJ seulement), « npc » (PNJ seulement) ;
  *  - `flankingConga` : pas de tenaille en chaîne — une créature elle-même prise en tenaille ne prend pas en tenaille et n'y aide pas.
  * Rien n'est posé sur les tokens : la tenaille se juge à chaque attaque (et à chaque survol de la chance de toucher), depuis les
@@ -11,7 +11,7 @@
  * Neutralisé, ni caché, et voit la cible ; l'attaquant aussi doit la voir. Grille carrée seulement.
  */
 import { MODULE_ID } from "../../constants.mjs";
-import { flanks, flankingApplies } from "../../core/attack/flanking.mjs";
+import { flanks, flankingApplies, flankingOutcome } from "../../core/attack/flanking.mjs";
 import { INCAPACITATING } from "../../core/effects/conditions.mjs";
 import { rangeIssue } from "../../core/movement/range.mjs";
 import { committedPosition, distanceBetween } from "../turn/turn.mjs";
@@ -28,6 +28,9 @@ export const FLANKING_CONGA_SETTING = "flankingConga";
 const read = (key, fallback) => {
   try { return game.settings.get(MODULE_ID, key) ?? fallback; } catch { return fallback; }
 };
+
+/** Le mode du réglage `flanking` : « off », « advantage » ou « bonus ». */
+export const flankingMode = () => read(FLANKING_SETTING, "off");
 
 /** L'espace d'un token en cases (à `pos` s'il est donné : position hypothétique de l'attaquant au bout d'une approche). */
 function spaceOf(token, pos=null) {
@@ -74,4 +77,13 @@ export function flankingAlly(origin, target, { ranged, factors, posA }={}) {
   const ally = flankersOf(target, origin, factors, origin)
     .find(t => flanks(box, mine, spaceOf(t)) && !(conga && isFlanked(t, factors)));
   return ally?.name ?? null;
+}
+
+/**
+ * La tenaille contre cette cible, selon le mode du réglage : le nom de l'allié pour l'Avantage (`flankedWith`), ou le bonus fixe au jet
+ * d'attaque (`flankingBonus`, mode « bonus »).
+ * @returns {{flankedWith: string|null, flankingBonus: {ally: string, bonus: number}|null}}
+ */
+export function flankingFor(origin, target, options={}) {
+  return flankingOutcome(flankingAlly(origin, target, options), flankingMode());
 }
